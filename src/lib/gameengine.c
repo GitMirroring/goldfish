@@ -124,6 +124,7 @@ loop_game (game_fish_t *fish)
       if (random_duration > 7)
         {
           fish->life = fish->life - random_life_points ();
+	  fish->hunger = fish->hunger - random_life_points ();
           if (fish->life <= 0)
             {
               puts ("Game Over");
@@ -134,6 +135,7 @@ loop_game (game_fish_t *fish)
       else
         {
           fish->life = fish->life - random_life_points ();
+	  fish->hunger = fish->hunger - random_life_points ();
           if (fish->life <= 0)
             {
               puts ("Game Over");
