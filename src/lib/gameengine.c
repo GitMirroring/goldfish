@@ -71,7 +71,7 @@ loved_temp (game_aquarium_t *aquarium, game_fish_t *fish)
 int
 loved_food (game_fish_t *fish)
 {
-  bool  love_food = fish->love_food == true ? true : false;
+  bool love_food = fish->love_food == true ? true : false;
 
   int points = love_food == true ? 10 : -10;
 
@@ -106,39 +106,51 @@ clear_screen (void)
 {
   sleep (5);
   system ("clear");
-  ascii_fish_tail ();
 }
 
 void
-loop_game (void)
+loop_game (game_fish_t *fish)
 {
   time_t t;
   srand ((unsigned) time (&t));
-  for (int i = 0; i < 20; i++)
+  for (int i = 0; i < 10; i++)
     {
-      double interval = 10; 
+      double interval = 10;
 
       time_t start = time (NULL);
 
       int random_duration = rand() % 13;
 
       if (random_duration > 7)
-	{
-	  ascii_fish_head ();
-	}
+        {
+          fish->life = fish->life - random_life_points ();
+          if (fish->life <= 0)
+            {
+              puts ("Game Over");
+              break;
+            }
+          ascii_fish_head ();
+        }
       else
-	{
-	  ascii_fish_tail ();
-	}
-      
+        {
+          fish->life = fish->life - random_life_points ();
+          if (fish->life <= 0)
+            {
+              puts ("Game Over");
+              break;
+            }
+          ascii_fish_tail ();
+        }
+
       sleep (random_duration);
 
       time_t end = time (NULL);
-      
+
       double elapsed = difftime (end, start);
       int seconds_to_sleep = (int) (interval - elapsed);
       if (seconds_to_sleep > 0)
-	sleep (seconds_to_sleep);      
+        sleep (seconds_to_sleep);
     }
-}  
+
+}
 

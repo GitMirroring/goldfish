@@ -45,7 +45,7 @@ main (void)
   game_aquarium_t game_aquarium;
 
   int menu = 0;
-  
+
   while (true)
     {
       menu = print_menu ();
@@ -69,8 +69,9 @@ main (void)
         case 4:
           new_game (fish, aquarium, &game_fish, &game_aquarium);
           print_game_fish (game_fish);
-	  clear_screen ();
-	  loop_game ();
+          clear_screen ();
+          loop_game (&game_fish);
+          print_game_fish (game_fish);
           break;
         }
     }
