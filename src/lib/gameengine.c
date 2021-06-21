@@ -113,7 +113,7 @@ loop_game (game_fish_t *fish)
 {
   time_t t;
   srand ((unsigned) time (&t));
-  for (int i = 0; i < 10; i++)
+  for (;;)
     {
       double interval = 10;
 
@@ -125,7 +125,7 @@ loop_game (game_fish_t *fish)
         {
           fish->life = fish->life - random_life_points ();
 	  fish->hunger = fish->hunger - random_life_points ();
-          if (fish->life <= 0)
+          if (fish->life <= 0 && fish->hunger <= 0)
             {
               puts ("Game Over");
               break;
@@ -136,7 +136,7 @@ loop_game (game_fish_t *fish)
         {
           fish->life = fish->life - random_life_points ();
 	  fish->hunger = fish->hunger - random_life_points ();
-          if (fish->life <= 0)
+          if (fish->life <= 0 && fish->hunger <= 0)
             {
               puts ("Game Over");
               break;

@@ -45,3 +45,5 @@ tests/goldfish_skipped_test
 tests/goldfish_skipped_test.trs
 tests/goldfish_xfail_test
 tests/goldfish_xfail_test.trs
+*.sig
+*.gz
