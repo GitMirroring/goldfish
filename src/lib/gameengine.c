@@ -106,16 +106,18 @@ clear_screen (void)
 {
   sleep (5);
   system ("clear");
+  ascii_fish_tail ();
 }
 
 void
 loop_game (game_fish_t *fish)
 {
   time_t t;
+  int input_number = 0;
   srand ((unsigned) time (&t));
   for (;;)
     {
-      double interval = 10;
+      double interval = 10; /* seconds */
 
       time_t start = time (NULL);
 
@@ -124,23 +126,37 @@ loop_game (game_fish_t *fish)
       if (random_duration > 7)
         {
           fish->life = fish->life - random_life_points ();
-	  fish->hunger = fish->hunger - random_life_points ();
+          fish->hunger = fish->hunger - random_life_points ();
           if (fish->life <= 0 && fish->hunger <= 0)
             {
               puts ("Game Over");
               break;
             }
+	  else
+	    {
+	      puts ("Add life or food");
+	      puts ("(1) for life (2) for food");
+	      scanf ("%d", &input_number); /* debug only */
+	      printf ("Input Number: %d\n", input_number); /* debug only */
+	    }
           ascii_fish_head ();
         }
       else
         {
           fish->life = fish->life - random_life_points ();
-	  fish->hunger = fish->hunger - random_life_points ();
+          fish->hunger = fish->hunger - random_life_points ();
           if (fish->life <= 0 && fish->hunger <= 0)
             {
               puts ("Game Over");
               break;
             }
+	  else
+	    {
+	      puts ("Add life or food");
+	      puts ("(1) for life (2) for food");
+	      scanf ("%d", &input_number); /* debug only */
+	      printf ("Input number: %d\n", input_number); /* debug only */
+	    }
           ascii_fish_tail ();
         }
 

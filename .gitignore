@@ -37,6 +37,7 @@ GTAGS
 GRTAGS
 GPATH
 TODO.org
+*.org
 .dir-locals.el
 test-driver
 tests/goldfish_test.trs
