@@ -27,7 +27,7 @@ AM_INIT_AUTOMAKE([foreign])
 
 dnl Checks for programs.
 AC_PROG_CC
-AC_PROG_CC_C99
+AC_PROG_CC_STDC
 AC_PROG_RANLIB
 AM_PROG_AR
 
@@ -38,6 +38,13 @@ AC_CHECK_HEADERS([stdlib.h time.h string.h unistd.h])
 
 dnl Checks for typedefs, structures, and compiler characteristics.
 AC_CHECK_HEADER_STDBOOL
+AX_CHECK_COMPILE_FLAG([-std=c11],
+    [CFLAGS+=" -std=c11"],
+    [AC_MSG_ERROR([C compiler doesn't support C11 mode])])
+    
+AX_CHECK_COMPILE_FLAG([-fanalyzer],
+    [CFLAGS+=" -fanalyzer"],
+    [AC_MSG_ERROR([C compiler doesn't support fanalyzer])])
 
 dnl Checks for library functions.
 AC_CHECK_FUNCS([strcspn])

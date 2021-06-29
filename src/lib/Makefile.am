@@ -24,7 +24,7 @@ AM_CFLAGS = -I $(top_srcdir)/src/lib \
             -Wformat=2 -Wno-unused-parameter -Wshadow \
             -Wwrite-strings -Wstrict-prototypes -Wold-style-definition \
             -Wredundant-decls -Wnested-externs -Wmissing-include-dirs \
-            -Wjump-misses-init -Wlogical-op -fanalyzer
+            -Wjump-misses-init -Wlogical-op
 
 
 noinst_LIBRARIES = libgoldfish.a
