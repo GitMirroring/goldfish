@@ -40,7 +40,7 @@ print_menu (void)
   if (fgets (buffer, sizeof (buffer), stdin) == NULL)
     perror ("Error reads input");
 
-  if (( strlen (buffer) - 1) > 1)
+  if ((strlen (buffer) - 1) > 1)
     return 0;
 
   buffer[strcspn (buffer, "\r\n")] = 0;

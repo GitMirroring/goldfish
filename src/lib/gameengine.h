@@ -38,5 +38,6 @@ int loved_clean_water (game_aquarium_t *aquarium, game_fish_t *fish);
 int random_life_points (void);
 void clear_screen (void);
 void loop_game (game_fish_t *fish);
+int input_game (void);
 
 #endif /* GAMEENGINE_H  */

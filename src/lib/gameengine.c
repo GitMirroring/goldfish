@@ -109,6 +109,28 @@ clear_screen (void)
   ascii_fish_tail ();
 }
 
+int
+input_game (void)
+{
+  int number_input = 0;
+  char buffer[BUFSIZ];
+  
+  puts ("Add life or food");
+  puts ("(1) for life (2) for food");
+
+  if (fgets (buffer, sizeof (buffer), stdin) == NULL)
+    perror ("Error reads input");
+
+  if ((strlen (buffer) - 1) > 1)
+    return 0;
+
+  buffer[strcspn (buffer, "\r\n")] = 0;
+
+  number_input = atoi (buffer);
+
+  return number_input;
+}
+
 void
 loop_game (game_fish_t *fish)
 {
@@ -127,6 +149,7 @@ loop_game (game_fish_t *fish)
         {
           fish->life = fish->life - random_life_points ();
           fish->hunger = fish->hunger - random_life_points ();
+	  
           if (fish->life <= 0 && fish->hunger <= 0)
             {
               puts ("Game Over");
@@ -134,10 +157,12 @@ loop_game (game_fish_t *fish)
             }
 	  else
 	    {
-	      puts ("Add life or food");
-	      puts ("(1) for life (2) for food");
-	      scanf ("%d", &input_number); /* debug only */
-	      printf ("Input Number: %d\n", input_number); /* debug only */
+	      int input = 0;
+	      input = input_game ();
+	      if (input == 1)
+		fish->life = fish->life + random_life_points ();
+	      else
+		fish->hunger = fish->hunger + random_life_points ();
 	    }
           ascii_fish_head ();
         }
@@ -145,6 +170,7 @@ loop_game (game_fish_t *fish)
         {
           fish->life = fish->life - random_life_points ();
           fish->hunger = fish->hunger - random_life_points ();
+	  
           if (fish->life <= 0 && fish->hunger <= 0)
             {
               puts ("Game Over");
@@ -152,10 +178,12 @@ loop_game (game_fish_t *fish)
             }
 	  else
 	    {
-	      puts ("Add life or food");
-	      puts ("(1) for life (2) for food");
-	      scanf ("%d", &input_number); /* debug only */
-	      printf ("Input number: %d\n", input_number); /* debug only */
+	      int input = 0;
+	      input = input_game ();
+	      if (input == 1)
+		fish->life = fish->life + random_life_points ();
+	      else
+		fish->hunger = fish->hunger + random_life_points ();	      
 	    }
           ascii_fish_tail ();
         }

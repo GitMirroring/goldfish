@@ -33,6 +33,7 @@ stamp-h1
 *.gcda
 src/goldfish
 ar-lib
+TAGS
 GTAGS
 GRTAGS
 GPATH
