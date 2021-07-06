@@ -114,7 +114,7 @@ input_game (void)
 {
   int number_input = 0;
   char buffer[BUFSIZ];
-  
+
   puts ("Add life or food");
   puts ("(1) for life (2) for food");
 
@@ -132,63 +132,82 @@ input_game (void)
 }
 
 void
-loop_game (game_fish_t *fish)
+add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
 {
-  time_t t;
-  int input_number = 0;
-  srand ((unsigned) time (&t));
-  for (;;)
+  if (random_duration > 7)
     {
-      double interval = 10; /* seconds */
+      fish->life = fish->life - random_life_points ();
+      fish->hunger = fish->hunger - random_life_points ();
 
-      time_t start = time (NULL);
+      printf ("Game Name: %s - Game Life: %d - Game Hunger: %d\n",
+              fish->name,
+              fish->life,
+              fish->hunger);
 
-      int random_duration = rand() % 13;
-
-      if (random_duration > 7)
+      if (fish->life <= 0 && fish->hunger <= 0)
         {
-          fish->life = fish->life - random_life_points ();
-          fish->hunger = fish->hunger - random_life_points ();
-	  
-          if (fish->life <= 0 && fish->hunger <= 0)
-            {
-              puts ("Game Over");
-              break;
-            }
-	  else
-	    {
-	      int input = 0;
-	      input = input_game ();
-	      if (input == 1)
-		fish->life = fish->life + random_life_points ();
-	      else
-		fish->hunger = fish->hunger + random_life_points ();
-	    }
-          ascii_fish_head ();
+          puts ("Game Over");
+          ascii_fish_dead ();
         }
       else
         {
-          fish->life = fish->life - random_life_points ();
-          fish->hunger = fish->hunger - random_life_points ();
-	  
-          if (fish->life <= 0 && fish->hunger <= 0)
+          int input = 0;
+          input = input_game ();
+          if (input == 1)
             {
-              puts ("Game Over");
-              break;
+              fish->life = fish->life + random_life_points ();
+              ascii_fish_head ();
             }
-	  else
-	    {
-	      int input = 0;
-	      input = input_game ();
-	      if (input == 1)
-		fish->life = fish->life + random_life_points ();
-	      else
-		fish->hunger = fish->hunger + random_life_points ();	      
-	    }
-          ascii_fish_tail ();
+          else
+            {
+              fish->hunger = fish->hunger + random_life_points ();
+              ascii_fish_head ();
+            }
         }
+    }
+  else
+    {
+      fish->life = fish->life - random_life_points ();
+      fish->hunger = fish->hunger - random_life_points ();
+
+      if (fish->life <= 0 && fish->hunger <= 0)
+        {
+          puts ("Game Over");
+          ascii_fish_dead ();
+        }
+      else
+        {
+          int input = 0;
+          input = input_game ();
+          if (input == 1)
+            {
+              fish->life = fish->life + random_life_points ();
+              ascii_fish_tail ();
+            }
+          else
+            {
+              fish->hunger = fish->hunger + random_life_points ();
+              ascii_fish_tail ();
+            }
+        }
+    }
+}
+
+void
+loop_game (game_fish_t *fish)
+{
+  time_t t;
+  srand ((unsigned) time (&t));
+
+  for (;;)
+    {
+      double interval = 10; /* seconds */
+      time_t start = time (NULL);
+      int random_duration = rand() % 13;
 
       sleep (random_duration);
+
+      add_life_hunger_to_fish (random_duration, fish);
 
       time_t end = time (NULL);
 
@@ -197,6 +216,5 @@ loop_game (game_fish_t *fish)
       if (seconds_to_sleep > 0)
         sleep (seconds_to_sleep);
     }
-
 }
 

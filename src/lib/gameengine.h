@@ -39,5 +39,6 @@ int random_life_points (void);
 void clear_screen (void);
 void loop_game (game_fish_t *fish);
 int input_game (void);
+void add_life_hunger_to_fish (int, game_fish_t *fish);
 
 #endif /* GAMEENGINE_H  */

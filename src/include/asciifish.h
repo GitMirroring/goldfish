@@ -26,5 +26,6 @@ along with goldfish. If not, see <http://www.gnu.org/licenses/>. */
 
 void ascii_fish_head (void);
 void ascii_fish_tail (void);
+void ascii_fish_dead (void);
 
 #endif /* ASCIIFISH_H  */
