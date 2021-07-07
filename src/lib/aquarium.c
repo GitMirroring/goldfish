@@ -37,33 +37,19 @@ aquarium_t
 void
 print_aquarium (const aquarium_t *aquarium)
 {
-  const char *clean_water;
-
-  if (aquarium->clean_water == 1)
-    clean_water = "True";
-  else
-    clean_water = "False";
-
   printf ("Type: %s - Temperature: %d - Clean Water: %s\n",
           aquarium->type,
           aquarium->temperature,
-          clean_water);
+          aquarium->clean_water ? "True" : "False");
 }
 
 void
 print_game_aquarium (const game_aquarium_t game_aquarium)
 {
-  const char *clean_water;
-
-  if (game_aquarium.clean_water == 1)
-    clean_water = "True";
-  else
-    clean_water = "False";
-
   printf ("Game Type: %s - Game Temperature: %d - Game Clean Water: %s\n",
           game_aquarium.type,
           game_aquarium.temperature,
-          clean_water);
+          game_aquarium.clean_water ? "True" : "False");
 }
 
 int

@@ -20,6 +20,7 @@ You should have received a copy of the GNU General Public License
 along with goldfish. If not, see <http://www.gnu.org/licenses/>. */
 
 #include "gameengine.h"
+#include "input.h"
 
 void
 new_game (fish_t *fish, aquarium_t *aquarium,
@@ -86,111 +87,6 @@ loved_clean_water (game_aquarium_t *aquarium, game_fish_t *fish)
   int points = love_food == true ? 10 : -10;
 
   return points;
-}
-
-int
-random_life_points (void)
-{
-  time_t t;
-  int random_number = 0;
-
-  srand ((unsigned) time (&t));
-
-  random_number = rand () % 10;
-
-  return random_number;
-}
-
-void
-clear_screen (void)
-{
-  sleep (5);
-  system ("clear");
-  ascii_fish_tail ();
-}
-
-int
-input_game (void)
-{
-  int number_input = 0;
-  char buffer[BUFSIZ];
-
-  puts ("Add life or food");
-  puts ("(1) for life (2) for food");
-
-  if (fgets (buffer, sizeof (buffer), stdin) == NULL)
-    perror ("Error reads input");
-
-  if ((strlen (buffer) - 1) > 1)
-    return 0;
-
-  buffer[strcspn (buffer, "\r\n")] = 0;
-
-  number_input = atoi (buffer);
-
-  return number_input;
-}
-
-void
-add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
-{
-  if (random_duration > 7)
-    {
-      fish->life = fish->life - random_life_points ();
-      fish->hunger = fish->hunger - random_life_points ();
-
-      printf ("Game Name: %s - Game Life: %d - Game Hunger: %d\n",
-              fish->name,
-              fish->life,
-              fish->hunger);
-
-      if (fish->life <= 0 && fish->hunger <= 0)
-        {
-          puts ("Game Over");
-          ascii_fish_dead ();
-        }
-      else
-        {
-          int input = 0;
-          input = input_game ();
-          if (input == 1)
-            {
-              fish->life = fish->life + random_life_points ();
-              ascii_fish_head ();
-            }
-          else
-            {
-              fish->hunger = fish->hunger + random_life_points ();
-              ascii_fish_head ();
-            }
-        }
-    }
-  else
-    {
-      fish->life = fish->life - random_life_points ();
-      fish->hunger = fish->hunger - random_life_points ();
-
-      if (fish->life <= 0 && fish->hunger <= 0)
-        {
-          puts ("Game Over");
-          ascii_fish_dead ();
-        }
-      else
-        {
-          int input = 0;
-          input = input_game ();
-          if (input == 1)
-            {
-              fish->life = fish->life + random_life_points ();
-              ascii_fish_tail ();
-            }
-          else
-            {
-              fish->hunger = fish->hunger + random_life_points ();
-              ascii_fish_tail ();
-            }
-        }
-    }
 }
 
 void

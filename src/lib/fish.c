@@ -44,19 +44,28 @@ fish_t
 void
 print_fish (const fish_t *fish)
 {
-  printf ("Name: %s - Life: %d - Hunger: %d\n",
+  printf ("Name: %s - Life: %d - Hunger: %d - Temperature: %s"
+          "- Love Food: %s - Love Clean Water: %s\n",
           fish->name,
           fish->life,
-          fish->hunger);
+          fish->hunger,
+          fish->love_temp,
+          fish->love_food ? "True" : "False",
+          fish->love_clean_water ? "True" : "False");
 }
 
 void
 print_game_fish (const game_fish_t game_fish)
 {
-  printf ("Game Name: %s - Game Life: %d - Game Hunger: %d\n",
+  printf ("Game Name: %s - Game Life: %d - Game Hunger: %d"
+          "- Game Temperature: %s - Game Love Food: %s"
+          "- Game Love Clean Water: %s\n",
           game_fish.name,
           game_fish.life,
-          game_fish.hunger);
+          game_fish.hunger,
+          game_fish.love_temp,
+          game_fish.love_food ? "True" : "False",
+          game_fish.love_clean_water ? "True" : "False");
 }
 
 int

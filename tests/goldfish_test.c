@@ -28,7 +28,7 @@ main (void)
 {
    fish_t *fish;
    fish = create_fish ();
-  
+
    if (strcmp (fish[0].name, "Bubbles") == 0)
     {
       return 0;
