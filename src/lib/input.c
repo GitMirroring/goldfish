@@ -129,6 +129,7 @@ void
 clear_screen (void)
 {
   sleep (5);
-  system ("clear");
+  if (system ("clear") == -1)
+    exit (0);
   ascii_fish_tail ();
 }

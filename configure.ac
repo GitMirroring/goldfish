@@ -38,9 +38,6 @@ AC_CHECK_HEADERS([stdlib.h time.h string.h unistd.h])
 
 dnl Checks for typedefs, structures, and compiler characteristics.
 AC_CHECK_HEADER_STDBOOL
-AX_CHECK_COMPILE_FLAG([-std=c11],
-    [CFLAGS+=" -std=c11"],
-    [AC_MSG_ERROR([C compiler doesn't support C11 mode])])
 AX_CHECK_COMPILE_FLAG([-fanalyzer],
     [CFLAGS+=" -fanalyzer"],
     [echo "C compiler doesn't support Static Analyzer Options (-fanalyzer)"])
