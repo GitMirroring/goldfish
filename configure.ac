@@ -20,7 +20,7 @@ dnl  You should have received a copy of the GNU General Public License
 dnl  along with goldfish.  If not, see <https://www.gnu.org/licenses/>.
 
 AC_PREREQ([2.69])
-AC_INIT([goldfish], [0.1], [ivanguerreschi86@gmail.com])
+AC_INIT([goldfish], [0.2], [ivanguerreschi86@gmail.com])
 AC_CONFIG_SRCDIR([config.h.in])
 AC_CONFIG_HEADERS([config.h])
 AM_INIT_AUTOMAKE([foreign])
