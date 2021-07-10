@@ -24,3 +24,4 @@ SUBDIRS = src/lib/ \
           tests/
 
 dist_doc_DATA = README
+EXTRA_DIST = src/include
