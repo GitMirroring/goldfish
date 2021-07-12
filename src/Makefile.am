@@ -26,6 +26,7 @@ AM_CFLAGS = -I $(top_srcdir)/src -I $(top_srcdir)/src/lib \
             -Wredundant-decls -Wnested-externs -Wmissing-include-dirs \
             -Wjump-misses-init -Wlogical-op
 
+nobase_include_HEADERS = include/asciifish.h include/menu.h
 bin_PROGRAMS = goldfish
 goldfish_SOURCES = main.c asciifish.c menu.c
 goldfish_LDADD = $(top_builddir)/src/lib/libgoldfish.a $(AM_LDFLAGS)

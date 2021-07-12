@@ -41,7 +41,7 @@ input_game (void)
   char buffer[BUFSIZ];
 
   puts ("Add life or food");
-  puts ("(1) for life (2) for food");
+  puts ("(1) for life (2) for food (3) exit");
 
   if (fgets (buffer, sizeof (buffer), stdin) == NULL)
     perror ("Error reads input");
@@ -84,11 +84,13 @@ add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
               fish->life = fish->life + random_life_points ();
               ascii_fish_head ();
             }
-          else
+          else if (input == 2)
             {
               fish->hunger = fish->hunger + random_life_points ();
               ascii_fish_head ();
             }
+	  else
+	    exit (1);
         }
     }
   else
@@ -116,11 +118,13 @@ add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
               fish->life = fish->life + random_life_points ();
               ascii_fish_tail ();
             }
-          else
+          else if (input == 2)
             {
               fish->hunger = fish->hunger + random_life_points ();
               ascii_fish_tail ();
             }
+	  else
+	    exit (1);
         }
     }
 }
