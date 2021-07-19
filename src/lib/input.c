@@ -40,8 +40,8 @@ input_game (void)
   int number_input = 0;
   char buffer[BUFSIZ];
 
-  puts ("Add life or food");
-  puts ("(1) for life (2) for food (3) exit");
+  puts ("Add life, food or clean water");
+  puts ("(1) for life (2) for food (3) for clean water (4) for exit");
 
   if (fgets (buffer, sizeof (buffer), stdin) == NULL)
     perror ("Error reads input");
@@ -57,17 +57,20 @@ input_game (void)
 }
 
 void
-add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
+add_life_hunger_to_fish (int random_duration, game_fish_t *fish,
+                         game_aquarium_t *aquarium)
 {
   if (random_duration > 7)
     {
       fish->life = fish->life - random_life_points ();
       fish->hunger = fish->hunger - random_life_points ();
 
-      printf ("Game Name: %s - Game Life: %d - Game Hunger: %d\n",
+      printf ("Game Name: %s - Game Life: %d - Game Hunger: %d"
+              "- Game Clean Water: %s\n",
               fish->name,
               fish->life,
-              fish->hunger);
+              fish->hunger,
+              aquarium->clean_water ? "True" : "False");
 
       if (fish->life <= 0 || fish->hunger <= 0)
         {
@@ -89,8 +92,13 @@ add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
               fish->hunger = fish->hunger + random_life_points ();
               ascii_fish_head ();
             }
-	  else
-	    exit (1);
+          else if (input == 3)
+            {
+              aquarium->clean_water = true;
+              ascii_fish_head ();
+            }
+          else
+            exit (1);
         }
     }
   else
@@ -98,10 +106,12 @@ add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
       fish->life = fish->life - random_life_points ();
       fish->hunger = fish->hunger - random_life_points ();
 
-      printf ("Game Name: %s - Game Life: %d - Game Hunger: %d\n",
+      printf ("Game Name: %s - Game Life: %d - Game Hunger: %d"
+              "- Game Clean Water: %s\n",
               fish->name,
               fish->life,
-              fish->hunger);
+              fish->hunger,
+              aquarium->clean_water ? "True" : "False");
 
       if (fish->life <= 0 || fish->hunger <= 0)
         {
@@ -123,8 +133,13 @@ add_life_hunger_to_fish (int random_duration, game_fish_t *fish)
               fish->hunger = fish->hunger + random_life_points ();
               ascii_fish_tail ();
             }
-	  else
-	    exit (1);
+          else if (input == 3)
+            {
+              aquarium->clean_water = true;
+              ascii_fish_tail ();
+            }
+          else
+            exit (1);
         }
     }
 }

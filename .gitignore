@@ -49,3 +49,4 @@ tests/goldfish_xfail_test
 tests/goldfish_xfail_test.trs
 *.sig
 *.gz
+etags_database.sh

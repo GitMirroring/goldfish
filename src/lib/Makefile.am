@@ -31,3 +31,10 @@ noinst_LIBRARIES = libgoldfish.a
 noinst_HEADERS = aquarium.h fish.h gameengine.h input.h
 
 libgoldfish_a_SOURCES = $(libgoldfish_a_HEADERS) aquarium.c fish.c gameengine.c	input.c
+
+CHK_SOURCES = aquarium.c fish.c gameengine.c input.c
+
+check-syntax:
+	$(CC) -fsyntax-only $(CHK_SOURCES)
+
+.PHONY: check-syntax
