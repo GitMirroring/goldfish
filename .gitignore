@@ -39,7 +39,6 @@ GRTAGS
 GPATH
 TODO.org
 *.org
-.dir-locals.el
 test-driver
 tests/goldfish_test.trs
 tests/goldfish_test
@@ -49,4 +48,4 @@ tests/goldfish_xfail_test
 tests/goldfish_xfail_test.trs
 *.sig
 *.gz
-etags_database.sh
+etags_script.sh
