@@ -6,7 +6,7 @@ For compile goldfish
 
 autoreconf --install
 ./configure
-make
+make -j$(nproc)
 
 For run goldfish
 ./src/goldfish
