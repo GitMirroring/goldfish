@@ -1,5 +1,5 @@
 /* menu.c
-   Copyright (C) 2021 Ivan Guerreschi
+   Copyright (C) 2021-2022 Ivan Guerreschi
 
 This file is part of goldfish.
 

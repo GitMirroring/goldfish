@@ -1,5 +1,5 @@
 dnl  configure.ac
-dnl  Copyright (C) 2021 Ivan Guerreschi
+dnl  Copyright (C) 2021-2022 Ivan Guerreschi
 dnl
 dnl  Author: Ivan Guerreschi <ivanguerreschi86@gmail.com>
 dnl  Maintainer: Ivan Guerreschi <ivanguerreschi86@gmail.com>e

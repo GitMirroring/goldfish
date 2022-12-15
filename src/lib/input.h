@@ -1,5 +1,5 @@
 /* input.h
-   Copyright (C) 2021 Ivan Guerreschi
+   Copyright (C) 2021-2022 Ivan Guerreschi
 
 Author: Ivan Guerreschi <ivanguerreschi86@gmail.com>
 Maintainer: Ivan Guerreschi <ivanguerreschi86@gmail.com>
